@@ -1,5 +1,3 @@
-# Configuration and Feed-File Naming Conventions
-
 ## Configuration Settings
 
 *Google Product Search Feeder II* provides the following Zen Cart configuration settings:
