@@ -10,5 +10,6 @@ Besides an overall restructuring, there are some functional differences between 
    - Shipping methods other than the built-in `flat`, `item`, `perweightunit`, `table` and `zones`.
    - Magic SEO URLs.
    - Plugins that provide variant-specific stock quantities.
+4. Programmatic feed uploads to Google are no longer supported.  You can log into your Google Merchant Center account and either upload the generated feed manually or instruct Google to periodically upload the feed itself.
 
 If you're converting the Google Product Search Feeder from a previous distribution, there's a *one-time* conversion program provided by the `GPSF` plugin.  See `/extras/copy_google_search_configuration.php` for additional information.
