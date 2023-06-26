@@ -11,5 +11,6 @@ Besides an overall restructuring, there are some functional differences between 
    - Magic SEO URLs.
    - Plugins that provide variant-specific stock quantities.
 4. Programmatic feed uploads to Google are no longer supported.  You can log into your Google Merchant Center account and either upload the generated feed manually or instruct Google to periodically upload the feed itself.
+5. The "Website Address" for the feed's `<link>` attribute is no longer used; the site's address (`HTTP_SERVER . DIR_WS_INCLUDES`) from the storefront `configure.php` file is used instead.
 
 If you're converting the Google Product Search Feeder from a previous distribution, there's a *one-time* conversion program provided by the `GPSF` plugin.  See `/extras/copy_google_search_configuration.php` for additional information.
