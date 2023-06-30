@@ -1,4 +1,4 @@
-This plugin is based on a version authored by Numinix back in 2012.  It's been brought up to current Zen Cart,  PHP and product-data specification standards and has been tested with Zen Cart versions 1.5.6b through 1.5.8a and PHP versions 5.6 through 8.2.
+This plugin is based on a version authored by Numinix back in 2012.  It's been brought up to current Zen Cart,  PHP and product-data specification standards and has been tested with Zen Cart versions 1.5.6b through 1.5.8a and PHP versions 7.0 through 8.2.
 
 Besides an overall restructuring, there are some functional differences between this version and the (now commercial) Numinix version:
 
