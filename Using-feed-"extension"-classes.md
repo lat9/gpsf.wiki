@@ -135,7 +135,9 @@ For example, an extension could add or replace the product's `g:gtin` attribute 
 ]
 ```
 
-***Note***: It is the extension's responsibility to properly format any non-string attribute type.  For example, the 'adult' attribute should be set to (string)'true'/'false' values, not (bool)true/false.  Any URL-type attributes returned should be have spaces (' ') converted to `%20`.
+***Notes***:
+1. It is the extension's responsibility to properly format any non-string attribute type.  For example, the 'adult' attribute should be set to (string)'true'/'false' values, not (bool)true/false.  Any URL-type attributes returned should be have spaces (' ') converted to `%20`.
+2. Starting with v1.0.1, this method can also be used to replace the base feed's value for a product's `g:link`, `g:product_type` and `g:brand` attributes.  If the `g:link` attribute is supplied, _**it is the extension's responsibility**_ to properly sanitize any ampersands and spaces in that link!
 
 ### getProductsShippingRate
 
