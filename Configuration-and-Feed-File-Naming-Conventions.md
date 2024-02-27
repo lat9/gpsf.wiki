@@ -16,7 +16,7 @@
 | Feed File Prefix                       | Identifies the first characters of any generated feed file, default `domain`.  See [Feed-File Naming Conventions](#feed-file-naming-conventions), below, for additional details. |                                                       |
 | Compress Feed File?                    | Indicate whether (`true`) or not (`false`, the default) the output feed-file should be `gzip` compressed as a final step in the feed's generation.  Requires the PHP `gzip` extension to be installed. |                                                       |
 | Feed Currency                          | Choose, using the drop-down provided, the *default* currency to be used for the feed.  Default: `USD`.  Used for any prices associated with the feed, e.g. `g:price`. |                       Multiple                        |
-| Default Feed Language ID               | Choose, using the drop-down provided, the default language to be used for the feed.  Default: `1`.  This value also provides an element of the generated feed-file's name.   See [Feed-File Naming Conventions](#feed-file-naming-conventions), below, for additional details. |                                                       |
+| ~~Default Feed Language ID~~               | ~~Choose, using the drop-down provided, the default language to be used for the feed.  Default: `1`.  This value also provides an element of the generated feed-file's name.~~ Removed in v1.0.1; using, instead, the site's `DEFAULT_LANGUAGE` as the (erm) default. See [Feed-File Naming Conventions](#feed-file-naming-conventions), below, for additional details. |                                                       |
 | Skip Duplicate Titles?                 | Indicate whether (`true`, the default) or not (`false`) duplicate feed product titles, e.g. product_name values) should be skipped when generating the feed.  Note that duplicate titles can result in you feed being rejected by Google. |                                                       |
 | Enable Advanced XML Sanitization?      | If weird characters are causing your feed to not validate and you have  already ensured your Zen Cart has been properly updated to use the UTF-8 charset, try enabling this option.  If this option is already enabled,  try disabling it.  Default: `false`. |                                                       |
 | Specific Categories List               | If the feed should contain *only* products from certain categories, set this value to be a comma-separated list of `master_categories_id` values for which products should be included.  Default: An empty string, i.e. no specific categories. |                                                       |
@@ -61,7 +61,7 @@ Five of *Google Product Search Feeder II*'s configuration settings have a play i
 | -------------------------------- | ------------------------------------------------------------ |
 | Output Directory                 | Identifies the feed's output directory, present at the root of your site's file-system. |
 | Output File Name                 | Identifies the leading portion of a feed output file.        |
-| Default Feed Language ID         | This value, which can be overridden by the `language_id` parameter in a cron job, identifies the "ID" of the language to be used for the feed.  The feed's generation looks up the 2-character `code` associated with the language, e.g. `en` for `English` and uses this as the second portion of the feed file's name. |
+| ~~Default Feed Language ID~~         | ~~This value, which can be overridden by the `language_id` parameter in a cron job, identifies the "ID" of the language to be used for the feed.  The feed's generation looks up the 2-character `code` associated with the language, e.g. `en` for `English` and uses this as the second portion of the feed file's name.~~ Processing modified in v1.0.1; see below. |
 | Maximum Products in Feed         | This value, which can be overridden by the `limit` parameter in a cron job, identifies the maximum number of products in a feed output file. |
 | Starting Offset for Partial Feed | This value, which can be overridden by the `offset` parameter in a cron job, identifies the starting point for a partial feed. |
 
@@ -72,7 +72,9 @@ For the examples that follow
 - The site's `DIR_WS_CATALOG` is `/`.
 - The Output Directory is `feed/google`.
 - The Output File Name is `domain`.
-- The Default Feed Language ID refers to English (`en`).  The site also has a French (`fr`) language package.
+- The default-language specification for the feed changed in v1.0.1 (_**as did the override-parameter in any cron job**_); in both cases the site also has a French (`fr`) language package:
+  - For v1.0.0, the `Default Feed Language ID` refers to English (`en`), which can be overridden by the `language_id` parameter in a cron job. The feed's generation looks up the 2-character `code` associated with the language-id, e.g. `en` for `English`.
+  - For v1.0.1 and later, the site's `DEFAULT_LANGUAGE` is English (`en`), which can be overridden by the `language` parameter in a cron job. 
 
 A feed file that contains ***all*** products in English will reside in the file system at `/home/mysite/public_html/feed/google/domain_products_en.xml`.  The all-product feed file for French will reside at `/home/mysite/public_html/feed/google/domain_products_fr.xml`.
 
