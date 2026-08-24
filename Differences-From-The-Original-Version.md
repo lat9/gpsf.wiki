@@ -13,4 +13,7 @@ Besides an overall restructuring, there are some functional differences between 
 4. Programmatic feed uploads to Google are no longer supported.  You can log into your Google Merchant Center account and either upload the generated feed manually or instruct Google to periodically upload the feed itself.
 5. The "Website Address" for the feed's `<link>` attribute is no longer used; the site's address (`HTTP_SERVER . DIR_WS_INCLUDES`) from the storefront `configure.php` file is used instead.
 
-If you're converting the Google Product Search Feeder from a previous distribution, there's a *one-time* conversion program provided by the `GPSF` plugin.  See `/extras/copy_google_search_configuration.php` for additional information.
+If you're converting to use the _Google Product Search Feeder_ from the `Google Merchant Center Feeder` plugin, there's a *one-time* configuration-copy tool provided by the `GPSF` plugin.  Starting with v1.1.0 of `GPSF`, that tool is available from the admin's `Extras :: Convert Merchant Center Feeder` so long as:
+1. The _Google Merchant Center Feeder_'s configuration version setting is present.
+2. No changes have currently been made to the _Google Product Search Feeder_'s configuration.
+3. The configuration-copy tool has not been previously run.
